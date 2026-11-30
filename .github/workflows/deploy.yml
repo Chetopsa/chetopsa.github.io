@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+    # The page reads this file from raw.githubusercontent.com at runtime, so
+    # the Mac's hourly screen time push doesn't need a rebuild.
+    paths-ignore:
+      - screentime/data.json
   # Allows a manual run from the Actions tab.
   workflow_dispatch:
   # Called by strava.yml after it commits a new latest.json. A reusable

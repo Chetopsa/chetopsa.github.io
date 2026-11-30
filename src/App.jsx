@@ -12,6 +12,8 @@ import DustBackground from "./components/DustBackground";
 
 // react-markdown and the highlight.js grammars live only in this chunk.
 const BlogPost = lazy(() => import("./pages/BlogPost"));
+// Unlisted dashboard; not linked from the NavBar.
+const ScreenTime = lazy(() => import("./pages/ScreenTime"));
 
 // react-router doesn't reset scroll between routes. Without this you land
 // mid-post when going from a scrolled /blog to /blog/:slug.
@@ -40,6 +42,7 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/screentime" element={<ScreenTime />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
