@@ -487,13 +487,23 @@ const AppList = styled.div`
 
 const AppRow = styled.div`
   display: grid;
-  grid-template-columns: minmax(0, 7.5rem) 1fr 4.2rem;
+  /* Narrow: name and minutes on one line, full-width bar underneath, so the
+     bar isn't squeezed to a sliver between two fixed columns. */
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name value" "track track";
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.3rem 0.7rem;
   font-size: 0.88rem;
+
+  @media (min-width: 520px) {
+    grid-template-columns: minmax(0, 7.5rem) 1fr 4.2rem;
+    grid-template-areas: "name track value";
+    gap: 0.7rem;
+  }
 `;
 
 const AppName = styled.span`
+  grid-area: name;
   color: ${colors.text};
   overflow: hidden;
   text-overflow: ellipsis;
@@ -501,6 +511,7 @@ const AppName = styled.span`
 `;
 
 const AppTrack = styled.div`
+  grid-area: track;
   height: 8px;
   border-radius: 4px;
   background: ${colors.surfaceAlt};
@@ -514,6 +525,7 @@ const AppFill = styled.div`
 `;
 
 const AppValue = styled.span`
+  grid-area: value;
   color: ${colors.muted};
   text-align: right;
   font-variant-numeric: tabular-nums;
